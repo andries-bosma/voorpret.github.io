@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6c63ff">
+  <meta name="description" content="Voorpret: samen uitkijken naar de leukste momenten.">
+  <title>Voorpret | Samen ergens naar uitkijken</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(145deg,#f6f3ff,#fff7fa); color:#27233e; display:grid; place-items:center; padding:24px; }
+    main { width:min(100%,560px); padding:clamp(24px,6vw,52px); background:#fff; border-radius:28px; box-shadow:0 20px 60px #423b8520; text-align:center; }
+    .logo { width:78px;height:78px;display:grid;place-items:center;margin:0 auto 18px;background:#eeeaff;border-radius:24px;font-size:40px; }
+    h1 { margin:0 0 12px; color:#5a50df; font-size:clamp(32px,6vw,44px); }
+    .lead { font-size:20px; line-height:1.5; margin:0 0 20px; }
+    p { line-height:1.6; }
+    .panel { margin-top:24px; background:#f5f3ff; padding:20px; border-radius:18px; text-align:left; }
+    .panel h2 { font-size:20px; margin:0 0 10px; }
+    .button { display:inline-block; padding:13px 20px; background:#6258e8; color:white; text-decoration:none; font-weight:650; border-radius:12px; overflow-wrap:anywhere; }
+    .button:focus-visible { outline:3px solid #241d83; outline-offset:3px; }
+    .note { color:#59556a; font-size:14px; }
+    footer { margin-top:30px; font-size:13px; color:#686378; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">🎉</div>
+    <h1>Voorpret</h1>
+    <p class="lead">Samen ergens naar uitkijken is nóg leuker! 💜</p>
+    <p>Bewaar je leukste plannen, tel af naar bijzondere momenten en deel de voorpret met anderen.</p>
+    <section class="panel" id="event-panel" hidden>
+      <h2>Je hebt een gebeurtenis ontvangen!</h2>
+      <p>Open deze gebeurtenis in de Voorpret-app om te bekijken of je haar wilt toevoegen.</p>
+      <a class="button" id="open-app" href="#">Open in Voorpret</a>
+      <p class="note">De knop werkt alleen als Voorpret geïnstalleerd is en het apparaat het Voorpret-linkschema ondersteunt. Vanuit sommige apps wordt de knop mogelijk geblokkeerd.</p>
+    </section>
+    <section class="panel" id="welcome-panel">
+      <h2>Welkom bij Voorpret</h2>
+      <p>We werken aan een eenvoudige manier om gebeurtenissen via WhatsApp te delen. Binnenkort meer!</p>
+    </section>
+    <footer>Voorpret · Met plezier gemaakt 💜</footer>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const data = params.get('data');
+      if (!data || !/^VOORPRET1:[A-Za-z0-9_+=/-]+$/.test(data) || data.length > 8192) return;
+      document.getElementById('welcome-panel').hidden = true;
+      document.getElementById('event-panel').hidden = false;
+      document.getElementById('open-app').href = 'voorpret://import?data=' + encodeURIComponent(data);
+    })();
+  </script>
+</body>
+</html>
